@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="acerca_azul">#0A2E94</color>
+    <color name="acerca_acento">#1E40FF</color>
+    <color name="acerca_fondo">#F4F6FB</color>
+    <color name="acerca_texto">#1B1F2A</color>
+    <color name="acerca_texto_suave">#6B7280</color>
+</resources>

@@ -18,13 +18,16 @@
         android:theme="@style/Theme.GPS_360">
 
         <activity
-            android:name=".MainActivity"
+            android:name=".BienvenidaActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity
+            android:name=".MainActivity"
+            android:exported="false" />
         <activity
             android:name=".MenuPrincipalActivity"
             android:exported="false" />

@@ -38,6 +38,8 @@ import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
+import android.content.res.ColorStateList;
+
 public class TrayectoActivity extends AppCompatActivity {
     private static final long INTERVALO_MS = 10000;
     private EditText etTrayecto;
@@ -89,6 +91,7 @@ public class TrayectoActivity extends AppCompatActivity {
         puntosEnviados = 0;
         etTrayecto.setEnabled(false);
         btnCaptura.setText("Detener captura");
+        btnCaptura.setBackgroundTintList(ColorStateList.valueOf(ContextCompat.getColor(this, R.color.captura_detener)));
         tvEstado.setText("Capturando... esperando la primera coordenada");
 
         //Mantiene la pantalla encendida para que la captura no se interrumpa
@@ -136,6 +139,7 @@ public class TrayectoActivity extends AppCompatActivity {
         capturando = false;
         etTrayecto.setEnabled(true);
         btnCaptura.setText("Iniciar captura");
+        btnCaptura.setBackgroundTintList(ColorStateList.valueOf(ContextCompat.getColor(this, R.color.captura_iniciar)));
         tvEstado.setText("Captura detenida, Puntos enviados: " + puntosEnviados);
 
         getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);

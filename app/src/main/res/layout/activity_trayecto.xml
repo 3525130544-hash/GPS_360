@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".TrayectoActivity">
+
+    <EditText
+        android:id="@+id/etTrayecto"
+        android:layout_width="346dp"
+        android:layout_height="59dp"
+        android:layout_marginBottom="36dp"
+        android:ems="10"
+        android:hint="Ej. Casa-UTH"
+        android:inputType="text"
+        app:layout_constraintBottom_toTopOf="@+id/tvAviso"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.476"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <TextView
+        android:id="@+id/tvUltimaCoordenada"
+        android:layout_width="326dp"
+        android:layout_height="23dp"
+        android:layout_marginBottom="264dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.482"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <TextView
+        android:id="@+id/tvAviso"
+        android:layout_width="343dp"
+        android:layout_height="72dp"
+        android:layout_marginBottom="40dp"
+        android:background="#26F2372C"
+        android:text="⚠️ No cierres la app mientras se capturan las coordenadas. Si la cierras, el registro del trayecto se detiene."
+        android:textAppearance="@style/TextAppearance.AppCompat.Small"
+        android:textColor="#F44336"
+        app:layout_constraintBottom_toTopOf="@+id/btnCaptura"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.47"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <TextView
+        android:id="@+id/textView"
+        android:layout_width="333dp"
+        android:layout_height="48dp"
+        android:text="Registro de trayecto"
+        android:textAppearance="@style/TextAppearance.AppCompat.Large"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toTopOf="@+id/textView2"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.397"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.686" />
+
+    <TextView
+        android:id="@+id/textView2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp"
+        android:text="Nombre del trayecto"
+        app:layout_constraintBottom_toTopOf="@+id/etTrayecto"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.109"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <Button
+        android:id="@+id/btnCaptura"
+        android:layout_width="335dp"
+        android:layout_height="50dp"
+        android:layout_marginBottom="16dp"
+        android:text="Iniciar captura"
+        app:layout_constraintBottom_toTopOf="@+id/tvEstado"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.473"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <TextView
+        android:id="@+id/tvEstado"
+        android:layout_width="326dp"
+        android:layout_height="21dp"
+        android:layout_marginBottom="24dp"
+        android:text="Captura detenida"
+        app:layout_constraintBottom_toTopOf="@+id/tvUltimaCoordenada"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.482"
+        app:layout_constraintStart_toStartOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

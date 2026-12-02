@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="lista_fondo">#F4F6FB</color>
+    <color name="lista_tarjeta">#FFFFFF</color>
+    <color name="lista_titulo">#0A2E94</color>
+    <color name="lista_texto">#1B1F2A</color>
+    <color name="lista_texto_suave">#6B7280</color>
+    <color name="lista_chip_fondo">#E3E9FF</color>
+    <color name="lista_chip_texto">#1E40FF</color>
+</resources>

@@ -1,3 +1,9 @@
 <resources>
     <string name="app_name">GPS_360</string>
+    <string name="logo_desc">Logo de GPS 360</string>
+    <string name="app_title">GPS 360</string>
+    <string name="login_subtitle">Inicia sesión para continuar</string>
+    <string name="hint_username">Username</string>
+    <string name="hint_password">Password</string>
+    <string name="btn_login">Entrar</string>
 </resources>

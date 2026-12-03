@@ -12,7 +12,7 @@
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="wrap_content"
         android:gravity="center"
         android:orientation="vertical"
         android:padding="32dp">
@@ -20,7 +20,7 @@
         <ImageView
             android:layout_width="96dp"
             android:layout_height="96dp"
-            android:contentDescription="Logo de GPS 360"
+            android:contentDescription="@string/logo_desc"
             android:src="@drawable/inicio_ic_logo" />
 
         <TextView
@@ -28,7 +28,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:text="GPS 360"
+            android:text="@string/app_title"
             android:textColor="@color/inicio_azul"
             android:textSize="30sp"
             android:textStyle="bold" />
@@ -38,7 +38,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:layout_marginBottom="32dp"
-            android:text="Inicia sesión para continuar"
+            android:text="@string/login_subtitle"
             android:textColor="@color/inicio_texto_suave"
             android:textSize="15sp" />
 
@@ -46,7 +46,7 @@
             style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Username">
+            android:hint="@string/hint_username">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/campoUsername"
@@ -61,7 +61,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:hint="Password"
+            android:hint="@string/hint_password"
             app:endIconMode="password_toggle">
 
             <com.google.android.material.textfield.TextInputEditText
@@ -79,7 +79,7 @@
             android:layout_marginTop="24dp"
             android:backgroundTint="@color/inicio_acento"
             android:onClick="validaAcceso"
-            android:text="Entrar"
+            android:text="@string/btn_login"
             app:cornerRadius="16dp" />
 
     </LinearLayout>

@@ -63,46 +63,6 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:orientation="vertical">
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:paddingVertical="4dp"
-                android:text="Diego Lucas Júarez Gamboa - Inicio y Menú"
-                android:textColor="@color/acerca_texto"
-                android:textSize="15sp" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:paddingVertical="4dp"
-                android:text="Alexis Ojeda Arellano - Captura"
-                android:textColor="@color/acerca_texto"
-                android:textSize="15sp" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:paddingVertical="4dp"
-                android:text="Aylin Itzel Moreno Quíroz - Lista de trayectos"
-                android:textColor="@color/acerca_texto"
-                android:textSize="15sp" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:paddingVertical="4dp"
-                android:text="Cedric Gutiérrez Bolaños - Mapa"
-                android:textColor="@color/acerca_texto"
-                android:textSize="15sp" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:paddingVertical="4dp"
-                android:text="Dulce Anahi Gutiérrez Pérez - Bienvenida y Acerca de"
-                android:textColor="@color/acerca_texto"
-                android:textSize="15sp" />
         </LinearLayout>
 
         <com.google.android.material.button.MaterialButton

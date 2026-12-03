@@ -5,15 +5,12 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.ProgressBar;
 import android.widget.TextView;
-//import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.recyclerview.widget.DividerItemDecoration;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import androidx.activity.EdgeToEdge;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -40,7 +37,6 @@ public class ListaTrayectosActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_lista_trayectos);
 
-        //agregado
         final View raiz = findViewById(R.id.main);
         final int pIzq = raiz.getPaddingLeft();
         final int pArr = raiz.getPaddingTop();
@@ -53,35 +49,26 @@ public class ListaTrayectosActivity extends AppCompatActivity {
                     pDer + systemBars.right, pAbj + systemBars.bottom);
             return insets;
         });
-        //fin
-
 
         rvTrayectos = findViewById(R.id.rvTrayectos);
         progress = findViewById(R.id.progress);
         tvMensaje = findViewById(R.id.tvMensaje);
 
         rvTrayectos.setLayoutManager(new LinearLayoutManager(this));
-        rvTrayectos.addItemDecoration(
-                new DividerItemDecoration(this, DividerItemDecoration.VERTICAL));
 
         usuario = getIntent().getStringExtra("usuario");
         if (usuario == null || usuario.trim().isEmpty()) {
             usuario = "invitado";
         }
-
-        // Ya NO se llama cargarTrayectos() aquí
     }
 
     @Override
     protected void onResume() {
         super.onResume();
-        // Se ejecuta cada vez que la Activity vuelve a ser visible
-        // (por ejemplo, al regresar del mapa después de eliminar)
         cargarTrayectos();
     }
 
     private void cargarTrayectos() {
-        // Mostrar loading
         progress.setVisibility(View.VISIBLE);
         tvMensaje.setVisibility(View.GONE);
         rvTrayectos.setVisibility(View.GONE);
@@ -96,12 +83,10 @@ public class ListaTrayectosActivity extends AppCompatActivity {
 
                         TrayectoResponse body = response.body();
 
-                        // ---- NUEVO: va aquí, antes del if grande ----
                         if (!response.isSuccessful()) {
                             mostrarMensaje("Error del servidor (código " + response.code() + ")");
                             return;
                         }
-                        // ---- fin de lo nuevo ----
 
                         if (response.isSuccessful()
                                 && body != null
@@ -125,7 +110,6 @@ public class ListaTrayectosActivity extends AppCompatActivity {
                         progress.setVisibility(View.GONE);
                         String error = t.getMessage() != null ? t.getMessage() : "Error desconocido";
                         mostrarMensaje("Error: " + error);
-                        // También en Logcat:
                         t.printStackTrace();
                     }
                 });
@@ -138,12 +122,8 @@ public class ListaTrayectosActivity extends AppCompatActivity {
     }
 
     private void abrirTrayecto(Trayecto trayecto) {
-        //Toast.makeText(this,
-        //        "Elegiste: " + trayecto.getNombre(),
-        //        Toast.LENGTH_SHORT).show();
-        // Aquí podrías abrir TrayectoActivity con el detalle:
         Intent i = new Intent(this, MapaTrayectoActivity.class);
-        i.putExtra("usuario", trayecto.getUsuario());   // dueño del trayecto
+        i.putExtra("usuario", trayecto.getUsuario());
         i.putExtra("trayecto", trayecto.getNombre());
         startActivity(i);
     }

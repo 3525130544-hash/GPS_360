@@ -37,12 +37,14 @@ public class MenuPrincipalActivity extends AppCompatActivity {
 
         elementos = new String[] {
                 getString(R.string.menu_option_capture),
-                getString(R.string.menu_option_list)
+                getString(R.string.menu_option_list),
+                "Acerca de"
         };
 
         final int[] iconos = {
             R.drawable.inicio_ic_capturar,
-            R.drawable.inicio_ic_lista
+            R.drawable.inicio_ic_lista,
+                R.drawable.acerca_ic_info
         };
 
         ArrayAdapter<String> adaptador = new ArrayAdapter<String>(this,
@@ -73,6 +75,9 @@ public class MenuPrincipalActivity extends AppCompatActivity {
                        break;
                    case 1:
                        ii = new Intent(MenuPrincipalActivity.this, ListaTrayectosActivity.class);
+                       break;
+                   case 2:
+                       ii = new Intent(MenuPrincipalActivity.this, AcercaDeActivity.class);
                        break;
                }
                 if (ii != null) {

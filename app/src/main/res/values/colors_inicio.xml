@@ -1,0 +1,7 @@
+<resources>
+    <color name="inicio_azul">#0A2E94</color>
+    <color name="inicio_acento">#1E40FF</color>
+    <color name="inicio_fondo">#F4F6FB</color>
+    <color name="inicio_texto">#1B1F2A</color>
+    <color name="inicio_texto_suave">#6B7280</color>
+</resources>

@@ -83,15 +83,22 @@ coordenadas. Si la cierras, el registro del trayecto se detiene."
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
+            android:background="@drawable/captura_bg_estado"
+            android:gravity="center"
+            android:padding="16dp"
             android:text="Captura detenida"
-            android:textColor="@color/captura_texto"
-            android:textSize="16sp" />
+            android:textColor="@color/captura_titulo"
+            android:textSize="20sp"
+            android:textStyle="bold" />
         <TextView
             android:id="@+id/tvUltimaCoordenada"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="12dp"
+            android:gravity="center"
             android:textColor="@color/captura_texto_suave"
-            android:textSize="13sp" />
+            android:textSize="13sp"
+            android:typeface="monospace" />
+
     </LinearLayout>
 </ScrollView>

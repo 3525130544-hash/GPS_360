@@ -11,7 +11,8 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:padding="12dp"
-        android:background="#FFFFFF">
+        android:background="@color/mapa_barra"
+        android:elevation="4dp">
 
         <TextView
             android:id="@+id/tvTitulo"
@@ -23,7 +24,8 @@
             android:textStyle="bold"
             android:ellipsize="end"
             android:maxLines="1"
-            android:paddingEnd="8dp"/>
+            android:paddingEnd="8dp"
+            android:textColor="@android:color/white"/>
 
         <Button
             android:id="@+id/btnEliminar"

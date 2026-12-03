@@ -149,6 +149,14 @@ public class MapaTrayectoActivity extends AppCompatActivity {
         caminito.getOutlinePaint().setStrokeWidth(12f);
         mapa.getOverlays().add(caminito);
 
+        for (int i = 1; i < puntos.size() - 1; i++) {
+            Marker punto = new Marker(mapa);
+            punto.setPosition(puntos.get(i));
+            punto.setIcon(ContextCompat.getDrawable(this, R.drawable.mapa_punto));
+            punto.setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_CENTER);
+            punto.setTitle("Punto " + (i + 1)); mapa.getOverlays().add(punto);
+        }
+
         // 2. Marcador de INICIO (primer punto)
         GeoPoint inicio = puntos.get(0);
         Marker marcadorInicio = new Marker(mapa);

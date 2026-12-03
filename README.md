@@ -19,8 +19,11 @@ muestra en un mapa.
 - Tarjetas con los integrantes del equipo
 ## Capturas de pantalla
 (Se agregan al final)
+
+----Modulo 5. Bienvenida y Acerca de------
 <p>
   <img src="capturas/acerca_bienvenida.png.jpeg" width="220" alt="Bienvenida" />
   <img src="capturas/acerca_opcion_acerca_menu.png.jpeg" width="220" alt="Acerca de" />
   <img src="capturas/acerca_tarjetas.png.jpeg" width="220" alt="Tarjetas" />
 </p>
+---------------------------------

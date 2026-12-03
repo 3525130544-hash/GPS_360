@@ -3,27 +3,23 @@ package mx.edu.uth.gps360;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
+import android.widget.ImageView;
 import android.widget.ListView;
-import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
-/// //////////////////////////////////////////////
-import androidx.core.content.IntentCompat;
-
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
-/// ////////////////////////////////////////////////////
-import mx.edu.uth.gps360.dto.Usuario;
 
 public class MenuPrincipalActivity extends AppCompatActivity {
 
     private ListView listaDeTrayecto;
     private String[] elementos;
-/// ///////////////////////////////
     private String nombreUsuario;
 
     @Override
@@ -37,44 +33,52 @@ public class MenuPrincipalActivity extends AppCompatActivity {
             return insets;
         });
 
-        // Usuario que llegó del login (MainActivity lo manda con la llave "param_usuario")
-        //Usuario u = IntentCompat.getSerializableExtra(getIntent(), "param_usuario", Usuario.class);
-        //nombreUsuario = (u != null) ? u.getUsername() : "invitado";
-
-
-
-        /*
-        elementos = new String[2];
-        elementos[0] = "Capturar trayectos";
-        elementos[1] = "Lista de trayectos";
-        */
-
         listaDeTrayecto = findViewById(R.id.lista_menu);
 
-        elementos = new String[] {"Capturar trayectos", "Lista de trayectos"};
-        ArrayAdapter adaptador = new ArrayAdapter(this, android.R.layout.simple_list_item_1, elementos);
+        elementos = new String[] {
+                getString(R.string.menu_option_capture),
+                getString(R.string.menu_option_list)
+        };
+
+        final int[] iconos = {
+            R.drawable.inicio_ic_capturar,
+            R.drawable.inicio_ic_lista
+        };
+
+        ArrayAdapter<String> adaptador = new ArrayAdapter<String>(this,
+            R.layout.item_menu, R.id.tvOpcionMenu, elementos) {
+
+            @NonNull
+            @Override
+            public View getView(int position, View convertView, @NonNull ViewGroup parent) {
+                View vista = super.getView(position, convertView, parent);
+
+                ImageView icono = vista.findViewById(R.id.ivIconoMenu);
+
+                icono.setImageResource(iconos[Math.min(position, iconos.length - 1)]);
+
+                return vista;
+            }
+        };
+
         listaDeTrayecto.setAdapter(adaptador);
+
         listaDeTrayecto.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
             public void onItemClick(AdapterView<?> parent, View view, int i, long l) {
                 Intent ii = null;
-                //Toast.makeText(MenuPrincipalActivity.this, "Indice" + i, Toast.LENGTH_SHORT).show(); //CHECAR SI QUITARLO O NO
                switch (i){
                    case 0:
-                       Toast.makeText(MenuPrincipalActivity.this,"",Toast.LENGTH_SHORT).show();
                        ii = new Intent(getApplicationContext(), TrayectoActivity.class);
                        break;
                    case 1:
-                       ii = new Intent(MenuPrincipalActivity.this, ListaTrayectosActivity.class); //AGREGADO
-                       //ii = new Intent(getApplicationContext(), ListaTrayectosActivity.class);----ORIGINAL
+                       ii = new Intent(MenuPrincipalActivity.this, ListaTrayectosActivity.class);
                        break;
                }
-               //startActivity(ii);
                 if (ii != null) {
-                    ii.putExtra("usuario", nombreUsuario);   // lo leen TrayectoActivity y ListaTrayectosActivity
+                    ii.putExtra("usuario", nombreUsuario);
                     startActivity(ii);
                 }
-                /// ///////////////////
             }
         });
     }

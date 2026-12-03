@@ -40,6 +40,9 @@
         <activity
             android:name=".MapaTrayectoActivity"
             android:exported="false" />
+        <activity
+            android:name=".AcercaDeActivity"
+            android:exported="false" />
     </application>
 
 </manifest>

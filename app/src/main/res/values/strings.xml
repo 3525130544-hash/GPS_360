@@ -10,4 +10,6 @@
     <string name="menu_icon_desc">Ícono de la opción</string>
     <string name="menu_option_capture">Capturar trayectos</string>
     <string name="menu_option_list">Lista de trayectos</string>
+    <string name="welcome_title">Bienvenido a GPS 360</string>
+    <string name="welcome_subtitle">Elige una opción para comenzar</string>
 </resources>

@@ -142,6 +142,7 @@ public class MapaTrayectoActivity extends AppCompatActivity {
         borde.getOutlinePaint().setColor(Color.WHITE);
         borde.getOutlinePaint().setStrokeWidth(20f);
         mapa.getOverlays().add(borde);
+        
         Polyline caminito = new Polyline(mapa);
         caminito.setPoints(puntos);
         caminito.getOutlinePaint().setColor(Color.parseColor("#273766"));
